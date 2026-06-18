@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+/* ============ SAUCY BITEZ · smoked steel + sauce ============ */
+
+:root {
+  --bg: #0e1012; /* cool smoked-steel charcoal, the stainless pass at 3 AM */
+  --surface: #15181b;
+  --surface-2: #1b1f23;
+  --line: rgba(238, 240, 236, 0.08);
+  --text: #eef0ec; /* cool porcelain, wet-ceramic plate white */
+  --muted: rgba(238, 240, 236, 0.64);
+  --bonnet: #ff5400; /* scotch bonnet · reserved for LIQUID: dye, fills, drips */
+  --mash: #e8230d; /* pepper mash · UI furniture: call pill, nav accents */
+  --molasses: #7a1f06; /* jerk molasses · lives in the LUT and deep fills */
+  --glaze: #ffb24a; /* glaze edge · specular only, never a UI chip */
+
+  /* motion personality: VISCOSITY. nothing bounces, sauce does not bounce */
+  --ease-brand: cubic-bezier(0.3, 0, 0.1, 1); /* the smear */
+  --ease-drip: cubic-bezier(0.55, 0, 0.85, 0.45); /* gravity acceleration */
+  --ease-settle: cubic-bezier(0.16, 0.9, 0.24, 1); /* overshoot-free landing */
+  --dur-1: 180ms;
+  --dur-2: 420ms;
+  --dur-3: 900ms;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-porcelain: #eef0ec;
+  --color-bonnet: #ff5400;
+  --color-mash: #e8230d;
+  --font-display: var(--font-tanker);
+  --font-body: var(--font-author);
+  --font-num: var(--font-nippo);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-author), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ::selection {
+    background: var(--dye, var(--bonnet));
+    color: #120502;
+  }
+  :focus-visible {
+    outline: 2px solid var(--glaze);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* ---- gravity-world reveal: content settles DOWNWARD, visible by default ---- */
+  .reveal {
+    --d: 0ms;
+  }
+  .reveal-armed .reveal {
+    animation: settleDown 0.7s var(--ease-settle) both;
+    animation-delay: var(--d);
+  }
+  .reveal-done .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* ---- call pill: pepper mash furniture, swells on press (never lifts) ---- */
+  .call-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #d11f0b;
+    color: #fff7f3;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    padding: 0.85rem 1.5rem;
+    border-radius: 1.6rem 1.6rem 1.9rem 1.2rem / 1.6rem 1.6rem 2.2rem 1.3rem;
+    transition: transform var(--dur-1) var(--ease-settle),
+      background var(--dur-2) var(--ease-brand);
+    will-change: transform;
+  }
+  .call-pill:active {
+    transform: scale(1.05);
+  }
+  .call-pill:hover {
+    background: #b81b09;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 500;
+    padding: 0.8rem 1.4rem;
+    border-radius: 1.4rem 1.4rem 1.7rem 1.1rem / 1.4rem 1.4rem 2rem 1.2rem;
+    transition: transform var(--dur-1) var(--ease-settle),
+      border-color var(--dur-2) var(--ease-brand);
+  }
+  .btn-ghost:active {
+    transform: scale(1.05);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(238, 240, 236, 0.3);
+  }
+
+  /* ---- takeout-lid label: Author lowercase italic beside a dip-cup marker ---- */
+  .lid-label {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+
+  /* ---- wet ceramic plate: glazed enamel card ---- */
+  .ceramic {
+    background: linear-gradient(
+        178deg,
+        rgba(238, 240, 236, 0.045) 0%,
+        rgba(238, 240, 236, 0.012) 38%,
+        rgba(10, 11, 13, 0.18) 100%
+      ),
+      var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 rgba(238, 240, 236, 0.07);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  /* one unified photo grade: dark, glistening, cool night */
+  .grade {
+    filter: saturate(1.06) contrast(1.08) brightness(0.88);
+  }
+
+  /* ---- the wordmark: empty stroked vessel -> glazed when drenched ---- */
+  .wordmark-size {
+    font-size: clamp(76px, 24vw, 168px);
+  }
+  @media (min-width: 640px) {
+    .wordmark-size {
+      font-size: clamp(120px, 16.5vw, 230px);
+    }
+  }
+  .wordmark-empty {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(238, 240, 236, 0.92);
+  }
+  .wordmark-glazed {
+    background: linear-gradient(
+      102deg,
+      #7a1f06,
+      #e8230d 38%,
+      #ff5400 64%,
+      #ffb24a 78%,
+      #ff5400 92%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 178, 74, 0.4);
+    animation: glazeSweep 1.5s var(--ease-brand) 1 both;
+  }
+  @supports not (-webkit-background-clip: text) {
+    .wordmark-glazed {
+      color: var(--bonnet);
+      background: none;
+    }
+  }
+
+  /* ---- drip-fill display words: stroked vessel base + dye that pours in ---- */
+  .fill-base {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(238, 240, 236, 0.82);
+  }
+  .fill-dye {
+    position: absolute;
+    inset: 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    clip-path: polygon(
+      0% 102%, 8% 102%, 16% 102%, 24% 102%, 32% 102%, 40% 102%, 48% 102%,
+      56% 102%, 64% 102%, 72% 102%, 80% 102%, 88% 102%, 96% 102%, 100% 102%,
+      100% 102%, 0% 102%
+    );
+    transition: clip-path 1.25s var(--ease-brand);
+    transition-delay: var(--fd, 0ms);
+  }
+  .fill-dye.in {
+    clip-path: polygon(
+      0% 4%, 8% 0%, 16% 7%, 24% 1%, 32% 9%, 40% 2%, 48% 6%,
+      56% 0%, 64% 8%, 72% 3%, 80% 10%, 88% 1%, 96% 6%, 100% 3%,
+      100% 102%, 0% 102%
+    );
+  }
+  @supports not (-webkit-background-clip: text) {
+    .fill-dye {
+      display: none;
+    }
+    .fill-base {
+      color: var(--text);
+      -webkit-text-stroke: 0;
+    }
+  }
+
+  /* ---- coatable menu titles: the finger squeegees dye across the glyphs ---- */
+  .coat-title {
+    position: relative;
+    touch-action: pan-y;
+  }
+  .coat-dye {
+    position: absolute;
+    inset: 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      var(--dye, #ff5400) 0%,
+      var(--dye, #ff5400) calc(var(--cx, 0) * 1%),
+      transparent calc(var(--cx, 0) * 1%)
+    );
+    opacity: var(--wet, 0);
+    transition: opacity 1.6s var(--ease-brand);
+    pointer-events: none;
+  }
+
+  /* ---- today's hours row: the highlight IS a sauce strike ---- */
+  .today-strike {
+    position: relative;
+    isolation: isolate;
+  }
+  .today-strike > * {
+    position: relative;
+    z-index: 1;
+  }
+  .today-strike::after {
+    content: "";
+    position: absolute;
+    left: -7px;
+    right: -7px;
+    bottom: 1px;
+    height: 0.52em;
+    z-index: 0;
+    background: var(--dye, #ff5400);
+    opacity: 0.55;
+    border-radius: 3px 8px 4px 10px;
+    transform: skewY(-0.6deg);
+  }
+
+  /* the fluorescent kitchen-window band in Last Light */
+  .window-glow {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 84, 0, 0.0) 0%,
+      rgba(255, 84, 0, 0.14) 35%,
+      rgba(255, 178, 74, 0.22) 50%,
+      rgba(255, 84, 0, 0.14) 65%,
+      rgba(255, 84, 0, 0) 100%
+    );
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(6px) scaleX(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-26px) scaleX(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes settleDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* the hanging scroll-cue drip: elongates and falls on gravity easing */
+@keyframes dripFall {
+  0%,
+  55% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(2px) scaleY(1.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(26px) scaleY(0.6);
+    opacity: 0;
+  }
+}
+
+/* glazed wordmark state: one-time specular sweep when the pour ignites it */
+@keyframes glazeSweep {
+  from {
+    background-position: -120% 0;
+  }
+  to {
+    background-position: 220% 0;
+  }
+}
+
+/* idle meniscus wobble for gob price blobs */
+@keyframes gobWobble {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.04, 0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-armed .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
