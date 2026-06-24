@@ -43,6 +43,16 @@ export default function Footer() {
           <p className="pb-2">also on Uber Eats, DoorDash and Grubhub</p>
         </div>
       </div>
+      <div className="mx-auto mt-8 max-w-6xl border-t border-[var(--line)] pt-5 text-[13px] text-[var(--muted)]">
+        <a
+          href="https://bysemaj.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center underline-offset-4 hover:text-[var(--text)] hover:underline"
+        >
+          built by bysemaj.com
+        </a>
+      </div>
     </footer>
   );
 }
