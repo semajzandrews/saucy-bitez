@@ -50,7 +50,7 @@ export default function Footer() {
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center underline-offset-4 hover:text-[var(--text)] hover:underline"
         >
-          built by bysemaj.com
+          built bysemaj.com
         </a>
       </div>
     </footer>
