@@ -36,8 +36,8 @@ export default function Nav() {
           <a href="#findus" className="flex min-h-11 items-center px-2 text-[15px] lowercase text-[var(--muted)] transition-colors hover:text-[var(--text)]">
             find us
           </a>
-          <a href="tel:+19733378632" className="call-pill min-h-11 !py-2.5 !text-[15px]">
-            call now
+          <a href="/order" className="call-pill min-h-11 !py-2.5 !text-[15px]">
+            order now
           </a>
         </div>
       </nav>

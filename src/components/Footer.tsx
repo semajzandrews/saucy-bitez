@@ -18,8 +18,8 @@ export default function Footer() {
           </p>
         </div>
         <div className="flex flex-col gap-2 text-[15px] text-[var(--muted)] sm:items-end">
-          <a href="tel:+19733378632" className="font-num inline-flex min-h-11 items-center text-lg text-[var(--text)] underline decoration-[var(--dye,#ff5400)] decoration-2 underline-offset-4">
-            (973) 337-8632
+          <a href="/order" className="inline-flex min-h-11 items-center rounded-full border border-[var(--bonnet)] px-4 py-2 font-display text-[var(--bonnet)] hover:bg-[var(--bonnet)] hover:text-[var(--bg)]">
+            order online
           </a>
           <p>
             <a
@@ -40,7 +40,7 @@ export default function Footer() {
               tiktok @saucybitezz
             </a>
           </p>
-          <p className="pb-2">also on Uber Eats, DoorDash and Grubhub</p>
+          <p className="pb-2 text-sm">call {" "}<a href="tel:+19733378632" className="underline-offset-2 hover:underline">(973) 337-8632</a></p>
         </div>
       </div>
       <div className="mx-auto mt-8 max-w-6xl border-t border-[var(--line)] pt-5 text-[13px] text-[var(--muted)]">

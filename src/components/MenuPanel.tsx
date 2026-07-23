@@ -91,11 +91,11 @@ export default function MenuPanel({ dish, flip }: { dish: Dish; flip: boolean })
               <p className="lid-label max-w-[260px]">{dish.priceNote}</p>
             )}
             <a
-              href="tel:+19733378632"
+              href="/order"
               className="btn-ghost text-[15px]"
-              aria-label={`Call to order the ${dish.name}`}
+              aria-label={`Order the ${dish.name} online`}
             >
-              call it in
+              order online
             </a>
           </div>
         </div>
