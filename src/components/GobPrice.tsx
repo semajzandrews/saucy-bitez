@@ -8,17 +8,21 @@ export default function GobPrice({
   price,
   dye = "#ff5400",
   sub,
+  size = "lg",
 }: {
   price: string;
   dye?: string;
   sub?: string;
+  /* lg = the lineup plates on the homepage, sm = menu rows inside /order */
+  size?: "lg" | "sm";
 }) {
+  const sm = size === "sm";
   const id = useId().replace(/[:]/g, "g");
   /* porcelain ink on dark dyes, char ink on bright ones (AA on every blob) */
   const ink = dye === "#7a1f06" ? "#eef0ec" : "#160603";
   return (
     <span className="inline-flex flex-col items-center gap-1.5">
-    <span className="relative inline-flex flex-col items-center px-5 py-3">
+    <span className={`relative inline-flex flex-col items-center ${sm ? "px-3.5 py-1.5" : "px-5 py-3"}`}>
       <svg
         className="absolute inset-0 h-full w-full"
         aria-hidden
@@ -26,7 +30,7 @@ export default function GobPrice({
       >
         <defs>
           <filter id={id} x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation={sm ? 4 : 7} result="b" />
             <feColorMatrix
               in="b"
               values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -13"
@@ -39,14 +43,14 @@ export default function GobPrice({
             y="12%"
             width="92%"
             height="76%"
-            rx="26"
+            rx={sm ? 14 : 26}
             style={{
               transformOrigin: "50% 50%",
               animation: "gobWobble 5.2s ease-in-out infinite",
             }}
           />
-          <circle cx="18%" cy="92%" r="7" />
-          <circle cx="82%" cy="90%" r="5">
+          <circle cx="18%" cy="92%" r={sm ? 4 : 7} />
+          <circle cx="82%" cy="90%" r={sm ? 3 : 5}>
             <animate
               attributeName="cy"
               values="88%;102%;88%"
@@ -57,12 +61,17 @@ export default function GobPrice({
         </g>
         <circle cx="22%" cy="26%" r="3.5" fill="#eef0ec" opacity="0.85" />
       </svg>
-      <span className="font-num relative text-3xl font-bold sm:text-4xl" style={{ color: ink }}>
+      <span
+        className={`font-num relative font-bold ${sm ? "text-[17px]" : "text-3xl sm:text-4xl"}`}
+        style={{ color: ink }}
+      >
         {price}
       </span>
     </span>
     {sub && (
-      <span className="font-num text-[15px] text-[var(--muted)]">{sub}</span>
+      <span className={`font-num text-[var(--muted)] ${sm ? "text-[12px]" : "text-[15px]"}`}>
+        {sub}
+      </span>
     )}
     </span>
   );
