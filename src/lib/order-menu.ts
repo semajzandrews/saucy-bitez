@@ -8,6 +8,10 @@ export type MenuItem = {
   description: string;
   category: string;
   dye: string; // brand sauce color for the item accent
+  /* Priced at the counter, not on the board. The number below is the running
+   * estimate so the item can be ordered; the kitchen confirms at pickup and
+   * every total carrying it is labeled an estimate. */
+  marketPrice?: boolean;
 };
 
 export const NJ_TAX = 0.06625;
@@ -50,6 +54,7 @@ export const MENU: MenuItem[] = [
       "The sandwich the reviews keep using the word huge about. Crispy, juicy.",
     category: "Signature",
     dye: "#7a1f06",
+    marketPrice: true,
   },
   {
     id: "smashburger",
