@@ -61,7 +61,7 @@ const DISHES: Dish[] = [
   },
   {
     name: "NASHVILLE HOT CHICKEN",
-    priceNote: "huge, crispy, juicy. ask for today's price when you call.",
+    priceNote: "huge, crispy, juicy. market price, confirmed at pickup.",
     line: "The sandwich the reviews keep using the word huge about.",
     img: "/img/nashville-macro.jpg",
     alt: "Crispy fried chicken sandwich with slaw and pickles up close",
