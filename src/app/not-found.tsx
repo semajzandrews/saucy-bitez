@@ -28,8 +28,11 @@ export default function NotFound() {
         <Link href="/" className="btn-ghost">
           back to the sauce
         </Link>
-        <a href="tel:+19733378632" className="call-pill">
-          call (973) 337-8632
+        <Link href="/order" className="call-pill">
+          order online
+        </Link>
+        <a href="tel:+19733378632" className="btn-ghost">
+          or call (973) 337-8632
         </a>
       </div>
     </main>

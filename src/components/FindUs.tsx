@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IconCup, IconPhone } from "./Icons";
+import { IconClamshell, IconCup, IconPhone } from "./Icons";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -47,12 +47,20 @@ export default function FindUs() {
           </ul>
           <p className="lid-label max-w-sm">
             kitchen usually runs to 2 AM, most nights 3. breakfast served 7 AM to
-            4 PM. riding through past midnight? call first, we are probably on.
+            4 PM. riding through past midnight? put the order in, we are
+            probably on.
           </p>
+
+          <a href="/order" className="call-pill mt-1 self-start">
+            <IconClamshell className="h-5 w-5" gob="#fff7f3" />
+            order online for pickup
+          </a>
+
+          <p className="lid-label">or reach the kitchen direct</p>
 
           <a
             href="tel:+19733378632"
-            className="group mt-2 inline-flex items-center gap-3 py-2"
+            className="group inline-flex items-center gap-3 py-2"
             aria-label="Call Saucy Bitez at 9 7 3, 3 3 7, 8 6 3 2"
           >
             <IconPhone className="h-8 w-8 shrink-0 text-[var(--text)]" />

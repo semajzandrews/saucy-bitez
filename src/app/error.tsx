@@ -8,15 +8,18 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
         we spilled <span className="text-[var(--bonnet)]">something.</span>
       </h1>
       <p className="lid-label max-w-sm">
-        not the sauce, just the page. give it another pass or call the kitchen
-        directly, we pick up.
+        not the sauce, just the page. give it another pass, or go straight to
+        the menu and order.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-4">
         <button type="button" onClick={reset} className="btn-ghost">
           wipe it down, try again
         </button>
-        <a href="tel:+19733378632" className="call-pill">
-          call (973) 337-8632
+        <a href="/order" className="call-pill">
+          order online
+        </a>
+        <a href="tel:+19733378632" className="btn-ghost">
+          or call (973) 337-8632
         </a>
       </div>
     </main>
