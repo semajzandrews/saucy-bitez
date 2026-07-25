@@ -1,6 +1,11 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "saucy", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    {
+      "name": "saucy-bitez",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "start", "-p", "8095"],
+      "port": 8095
+    }
   ]
 }
