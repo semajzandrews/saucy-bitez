@@ -7,7 +7,7 @@ import LastLight from "@/components/LastLight";
 import FindUs from "@/components/FindUs";
 import Footer from "@/components/Footer";
 import DripEdge from "@/components/DripEdge";
-import CallDock from "@/components/CallDock";
+import OrderDock from "@/components/OrderDock";
 import SmoothScroll from "@/components/SmoothScroll";
 
 /* Restaurant schema with hours that cross midnight: opens 7 AM, closes 3 AM. */
@@ -67,7 +67,7 @@ export default function Home() {
       />
       <SmoothScroll />
       <Nav />
-      <CallDock />
+      <OrderDock />
       <main>
         <Hero />
         <FourFacts />
