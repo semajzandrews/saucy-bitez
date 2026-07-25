@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { DrenchHandle } from "./DrenchSim";
 import SauceRail from "./SauceRail";
+import { IconClamshell } from "../Icons";
 
 const DrenchSim = dynamic(() => import("./DrenchSim"), { ssr: false });
 
@@ -69,9 +71,15 @@ export default function Hero() {
     setMilestone((m) => (pct >= 75 && m < 75 ? 75 : pct >= 50 && m < 50 ? 50 : pct >= 25 && m < 25 ? 25 : m));
   };
 
+  /* the sauce the visitor poured follows them into the order flow */
   const onFirstPour = (css: string) => {
     setPoured(true);
     document.documentElement.style.setProperty("--dye", css);
+    try {
+      sessionStorage.setItem("sb-dye", css);
+    } catch {
+      /* private mode: the dye just does not carry across pages */
+    }
   };
 
   return (
@@ -161,15 +169,16 @@ export default function Hero() {
         </div>
         <div className="pointer-events-auto pb-1">
           {ignited ? (
-            <a href="tel:+19733378632" className="call-pill" aria-live="polite">
-              Drenched. Hungry? (973) 337-8632
-            </a>
+            <Link href="/order" className="call-pill" aria-live="polite">
+              <IconClamshell className="h-5 w-5" gob="#fff7f3" />
+              Drenched. Order it.
+            </Link>
           ) : (
             <span
               className={`lid-label inline-block rounded-full border border-[var(--line)] bg-[rgba(14,16,18,0.66)] px-4 py-2.5 backdrop-blur-sm transition-opacity duration-700 ${poured ? "opacity-0" : "opacity-100"}`}
               aria-hidden={poured}
             >
-              {simDead ? "the sauce settles in. call it in." : "tap a cup. drag to pour."}
+              {simDead ? "the sauce settles in. order it in." : "tap a cup. drag to pour."}
             </span>
           )}
         </div>

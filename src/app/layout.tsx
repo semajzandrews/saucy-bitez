@@ -49,7 +49,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const armScript = `try{if(document.visibilityState!=="hidden"){document.documentElement.classList.add("reveal-armed")}setTimeout(function(){document.documentElement.classList.add("reveal-done")},2500)}catch(e){}`;
+/* Runs before paint: arms the settle-down reveals, and restores the sauce the
+ * visitor poured in the hero so the order flow is dyed their colour with no
+ * flash of the default. */
+const armScript = `try{if(document.visibilityState!=="hidden"){document.documentElement.classList.add("reveal-armed")}setTimeout(function(){document.documentElement.classList.add("reveal-done")},2500);var d=sessionStorage.getItem("sb-dye");if(d&&/^#[0-9a-f]{6}$/i.test(d)){document.documentElement.style.setProperty("--dye",d)}}catch(e){}`;
 
 export default function RootLayout({
   children,
